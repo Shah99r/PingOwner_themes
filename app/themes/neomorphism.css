@@ -1,0 +1,330 @@
+/* ==================== NEOMORPHISM THEME ==================== */
+
+[data-theme="neomorphism"] {
+  /* Background - Soft uniform surface */
+  --bg-primary: #e4e7ec;
+  --bg-navbar: #e4e7ec;
+  --bg-card: #e4e7ec;
+  --bg-card-nested: #e4e7ec;
+  --bg-verified-card: #e4e7ec;
+  --bg-avatar: #e4e7ec;
+  
+  /* Borders - Minimal/none for neumorphic effect */
+  --border-navbar-top: transparent;
+  --border-navbar-bottom: transparent;
+  --border-card: transparent;
+  --border-link-card: transparent;
+  --border-avatar: transparent;
+  --border-button: transparent;
+  --border-button-hover: transparent;
+  --border-interest: transparent;
+  
+  /* Text - Darker for contrast on light background */
+  --text-primary: #2d3748;
+  --text-secondary: #4a5568;
+  --text-tertiary: #718096;
+  --text-muted: #a0aec0;
+  --text-link-secondary: #718096;
+  
+  /* Accent - Restrained orange/gold */
+  --accent-primary: #ed8936;
+  --accent-border: #ed8936;
+  --accent-text: #dd6b20;
+  --accent-interest: #dd6b20;
+  
+  /* Shadows - Soft dual shadows for depth */
+  --shadow-card: 12px 12px 24px rgba(163, 177, 198, 0.6), -12px -12px 24px rgba(255, 255, 255, 0.8);
+  --shadow-avatar: 8px 8px 16px rgba(163, 177, 198, 0.5), -8px -8px 16px rgba(255, 255, 255, 0.7);
+  
+  /* Effects */
+  --backdrop-blur: 0px;
+  --card-opacity: 1;
+  --navbar-opacity: 1;
+}
+
+/* Neomorphism - Soft uniform background */
+[data-theme="neomorphism"] body {
+  background: linear-gradient(135deg, #e4e7ec 0%, #dfe3e9 100%);
+}
+
+/* Remove pseudo-element backgrounds */
+[data-theme="neomorphism"] body::before,
+[data-theme="neomorphism"] body::after {
+  display: none;
+}
+
+/* Navbar - Raised appearance */
+[data-theme="neomorphism"] .navbar {
+  background: var(--bg-navbar);
+  border: none;
+  box-shadow: 
+    6px 6px 12px rgba(163, 177, 198, 0.4),
+    -6px -6px 12px rgba(255, 255, 255, 0.6);
+}
+
+/* Navbar text - Dark for visibility */
+[data-theme="neomorphism"] nav {
+  color: #2d3748;
+}
+
+[data-theme="neomorphism"] nav a:not(.login-button):hover {
+  color: #1a202c;
+}
+
+/* Brand text - Dark */
+[data-theme="neomorphism"] .brand {
+  color: #1a202c;
+}
+
+/* Login Button - Raised with tactile feel */
+[data-theme="neomorphism"] .login-button {
+  background: linear-gradient(145deg, #f5a461, #ed8936);
+  border: none;
+  box-shadow: 
+    4px 4px 8px rgba(163, 177, 198, 0.5),
+    -4px -4px 8px rgba(255, 255, 255, 0.7),
+    inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+[data-theme="neomorphism"] .login-button:hover {
+  box-shadow: 
+    6px 6px 12px rgba(163, 177, 198, 0.6),
+    -6px -6px 12px rgba(255, 255, 255, 0.8),
+    inset 0 1px 2px rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+[data-theme="neomorphism"] .login-button:active {
+  box-shadow: 
+    inset 3px 3px 6px rgba(163, 177, 198, 0.5),
+    inset -3px -3px 6px rgba(255, 255, 255, 0.3);
+  transform: translateY(1px);
+}
+
+/* Cards - Raised from surface */
+[data-theme="neomorphism"] .profile-card,
+[data-theme="neomorphism"] .content-card {
+  background: var(--bg-card);
+  border: none;
+  box-shadow: 
+    12px 12px 24px rgba(163, 177, 198, 0.6),
+    -12px -12px 24px rgba(255, 255, 255, 0.8);
+}
+
+/* Remove pseudo-elements from glassy/morphism */
+[data-theme="neomorphism"] .profile-card::before,
+[data-theme="neomorphism"] .content-card::before,
+[data-theme="neomorphism"] .profile-card::after,
+[data-theme="neomorphism"] .content-card::after {
+  display: none;
+}
+
+/* Profile Banner - Soft embossed */
+[data-theme="neomorphism"] .profile-banner {
+  background: linear-gradient(135deg, #e8eaef 0%, #dfe3e9 100%);
+  border-bottom: none;
+  box-shadow: 
+    inset 4px 4px 8px rgba(163, 177, 198, 0.3),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.5);
+}
+
+/* Avatar - Raised circular element */
+[data-theme="neomorphism"] .avatar-wrap {
+  background: linear-gradient(145deg, #ebeef3, #dfe3e9);
+  border: none;
+  box-shadow: 
+    10px 10px 20px rgba(163, 177, 198, 0.6),
+    -10px -10px 20px rgba(255, 255, 255, 0.8),
+    inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+[data-theme="neomorphism"] .avatar-placeholder {
+  border: none;
+  box-shadow: 
+    inset 3px 3px 6px rgba(163, 177, 198, 0.4),
+    inset -3px -3px 6px rgba(255, 255, 255, 0.3);
+}
+
+/* Buttons - Raised with tactile states */
+[data-theme="neomorphism"] .outline-button {
+  background: linear-gradient(145deg, #ebeef3, #dfe3e9);
+  border: none;
+  box-shadow: 
+    6px 6px 12px rgba(163, 177, 198, 0.5),
+    -6px -6px 12px rgba(255, 255, 255, 0.7);
+  color: var(--text-primary);
+}
+
+[data-theme="neomorphism"] .outline-button:hover {
+  box-shadow: 
+    8px 8px 16px rgba(163, 177, 198, 0.6),
+    -8px -8px 16px rgba(255, 255, 255, 0.8);
+  transform: translateY(-2px);
+}
+
+[data-theme="neomorphism"] .outline-button:active {
+  box-shadow: 
+    inset 4px 4px 8px rgba(163, 177, 198, 0.4),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.3);
+  transform: translateY(0);
+}
+
+/* Link Cards - Raised tiles */
+[data-theme="neomorphism"] .link-card {
+  background: linear-gradient(145deg, #ebeef3, #dfe3e9);
+  border: none;
+  box-shadow: 
+    8px 8px 16px rgba(163, 177, 198, 0.5),
+    -8px -8px 16px rgba(255, 255, 255, 0.7);
+}
+
+[data-theme="neomorphism"] .link-card:hover {
+  box-shadow: 
+    10px 10px 20px rgba(163, 177, 198, 0.6),
+    -10px -10px 20px rgba(255, 255, 255, 0.8);
+  transform: translateY(-2px);
+}
+
+[data-theme="neomorphism"] .link-icon {
+  background: linear-gradient(145deg, #f5a461, #ed8936);
+  border: none;
+  box-shadow: 
+    4px 4px 8px rgba(163, 177, 198, 0.4),
+    -4px -4px 8px rgba(255, 255, 255, 0.6),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+
+[data-theme="neomorphism"] .link-card:hover .link-icon {
+  box-shadow: 
+    5px 5px 10px rgba(163, 177, 198, 0.5),
+    -5px -5px 10px rgba(255, 255, 255, 0.7),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
+}
+
+/* Verified Cards - Raised tiles */
+[data-theme="neomorphism"] .verified-card {
+  background: linear-gradient(145deg, #ebeef3, #dfe3e9);
+  border: none;
+  box-shadow: 
+    8px 8px 16px rgba(163, 177, 198, 0.5),
+    -8px -8px 16px rgba(255, 255, 255, 0.7);
+}
+
+[data-theme="neomorphism"] .verified-card:hover {
+  box-shadow: 
+    10px 10px 20px rgba(163, 177, 198, 0.6),
+    -10px -10px 20px rgba(255, 255, 255, 0.8);
+  transform: translateY(-2px);
+}
+
+/* Verified Check - Embossed circular badge */
+[data-theme="neomorphism"] .verified-check {
+  background: linear-gradient(145deg, #5eead4, #14b8a6);
+  box-shadow: 
+    3px 3px 6px rgba(163, 177, 198, 0.4),
+    -3px -3px 6px rgba(255, 255, 255, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
+}
+
+/* Interest Tags - Raised pills */
+[data-theme="neomorphism"] .interest-list span {
+  background: linear-gradient(145deg, #ebeef3, #dfe3e9);
+  border: none;
+  box-shadow: 
+    4px 4px 8px rgba(163, 177, 198, 0.4),
+    -4px -4px 8px rgba(255, 255, 255, 0.6);
+  color: var(--accent-interest);
+  font-weight: 600;
+}
+
+[data-theme="neomorphism"] .interest-list span:hover {
+  box-shadow: 
+    5px 5px 10px rgba(163, 177, 198, 0.5),
+    -5px -5px 10px rgba(255, 255, 255, 0.7);
+  transform: translateY(-2px);
+}
+
+/* Show More Button */
+[data-theme="neomorphism"] .show-more {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+/* Theme Selector - Raised container */
+[data-theme="neomorphism"] .theme-selector {
+  background: linear-gradient(145deg, #ebeef3, #dfe3e9);
+  border: none;
+  box-shadow: 
+    6px 6px 12px rgba(163, 177, 198, 0.5),
+    -6px -6px 12px rgba(255, 255, 255, 0.7);
+}
+
+[data-theme="neomorphism"] .theme-option {
+  color: var(--text-tertiary);
+}
+
+[data-theme="neomorphism"] .theme-option:hover {
+  color: var(--text-primary);
+  background: transparent;
+}
+
+[data-theme="neomorphism"] .theme-option.active {
+  background: linear-gradient(145deg, #f5a461, #ed8936);
+  color: #fff;
+  box-shadow: 
+    3px 3px 6px rgba(163, 177, 198, 0.3),
+    -3px -3px 6px rgba(255, 255, 255, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
+}
+
+/* SVG Icons - Adjust stroke color for light background */
+[data-theme="neomorphism"] .role-icons svg,
+[data-theme="neomorphism"] .account-icon svg {
+  stroke: #4a5568;
+}
+
+/* Chevron color adjustment */
+[data-theme="neomorphism"] .chevron {
+  stroke: #718096;
+}
+
+/* Ad Space - Inset appearance */
+[data-theme="neomorphism"] .ad-space {
+  background: linear-gradient(145deg, #dfe3e9, #ebeef3);
+  box-shadow: 
+    inset 4px 4px 8px rgba(163, 177, 198, 0.3),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.4);
+}
+
+/* Footer - Flat minimal */
+[data-theme="neomorphism"] .footer {
+  background: linear-gradient(135deg, #e4e7ec 0%, #dfe3e9 100%);
+  color: var(--text-tertiary);
+}
+
+[data-theme="neomorphism"] .footer p {
+  color: var(--text-muted);
+}
+
+[data-theme="neomorphism"] .footer-links {
+  color: var(--text-tertiary);
+}
+
+/* Expanded copy text color */
+[data-theme="neomorphism"] .expanded-copy {
+  color: var(--text-tertiary);
+}
+
+/* Job title color */
+[data-theme="neomorphism"] .job-title {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 700px) {
+  [data-theme="neomorphism"] .theme-selector {
+    box-shadow: 
+      8px 8px 16px rgba(163, 177, 198, 0.6),
+      -8px -8px 16px rgba(255, 255, 255, 0.8);
+  }
+}

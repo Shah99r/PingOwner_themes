@@ -1,0 +1,310 @@
+/* ==================== MORPHISM THEME ==================== */
+
+[data-theme="morphism"] {
+  /* Background - Rich dark with colorful gradients */
+  --bg-primary: #0f0817;
+  --bg-navbar: rgba(24, 15, 35, 0.85);
+  --bg-card: rgba(40, 25, 55, 0.6);
+  --bg-card-nested: rgba(55, 35, 70, 0.5);
+  --bg-verified-card: rgba(45, 30, 60, 0.55);
+  --bg-avatar: rgba(30, 20, 45, 0.9);
+  
+  /* Borders - Gradient-tinted translucent borders */
+  --border-navbar-top: rgba(167, 139, 250, 0.15);
+  --border-navbar-bottom: rgba(167, 139, 250, 0.2);
+  --border-card: rgba(167, 139, 250, 0.25);
+  --border-link-card: rgba(139, 92, 246, 0.3);
+  --border-avatar: rgba(217, 70, 239, 0.35);
+  --border-button: rgba(139, 92, 246, 0.35);
+  --border-button-hover: rgba(196, 181, 253, 0.5);
+  --border-interest: rgba(251, 146, 60, 0.5);
+  
+  /* Text - Bright and crisp */
+  --text-primary: #faf5ff;
+  --text-secondary: #f3e8ff;
+  --text-tertiary: #e9d5ff;
+  --text-muted: #c4b5fd;
+  --text-link-secondary: #e9d5ff;
+  
+  /* Accent - Warm gradient accent */
+  --accent-primary: #fb923c;
+  --accent-border: #fdba74;
+  --accent-text: #fb923c;
+  --accent-interest: #fb923c;
+  
+  /* Shadows - Colorful dimensional glows */
+  --shadow-card: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(139, 92, 246, 0.15);
+  --shadow-avatar: 0 15px 50px rgba(0, 0, 0, 0.7), 0 0 35px rgba(217, 70, 239, 0.25);
+  
+  /* Effects */
+  --backdrop-blur: 20px;
+  --card-opacity: 0.85;
+  --navbar-opacity: 0.9;
+}
+
+/* Morphism theme - Fluid flowing gradients */
+[data-theme="morphism"] body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  background: 
+    radial-gradient(ellipse at 15% 25%, rgba(139, 92, 246, 0.25) 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 15%, rgba(236, 72, 153, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 70%, rgba(59, 130, 246, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 85%, rgba(251, 146, 60, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 75% 80%, rgba(168, 85, 247, 0.2) 0%, transparent 45%),
+    linear-gradient(145deg, #0f0817 0%, #1a0b2e 30%, #2d1b4e 60%, #1a0b2e 100%);
+  pointer-events: none;
+}
+
+/* Morphism theme - Large flowing blob orbs */
+[data-theme="morphism"] body::after {
+  content: '';
+  position: fixed;
+  top: -15%;
+  left: -15%;
+  width: 70%;
+  height: 70%;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(139, 92, 246, 0.2), transparent 60%),
+    radial-gradient(circle at 70% 70%, rgba(217, 70, 239, 0.15), transparent 65%);
+  filter: blur(100px);
+  z-index: -1;
+  pointer-events: none;
+  animation: morphFloat 25s ease-in-out infinite;
+}
+
+@keyframes morphFloat {
+  0%, 100% { 
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  33% { 
+    transform: translate(40px, -30px) rotate(120deg) scale(1.1);
+  }
+  66% { 
+    transform: translate(-30px, 40px) rotate(240deg) scale(0.95);
+  }
+}
+
+/* Navbar */
+[data-theme="morphism"] .navbar {
+  backdrop-filter: blur(var(--backdrop-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--backdrop-blur)) saturate(180%);
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(139, 92, 246, 0.1),
+    inset 0 1px 0 rgba(167, 139, 250, 0.1);
+}
+
+/* Login Button */
+[data-theme="morphism"] .login-button {
+  background: linear-gradient(135deg, var(--accent-primary), #f97316);
+  border: 1px solid var(--accent-border);
+  box-shadow: 
+    0 4px 15px rgba(251, 146, 60, 0.3),
+    0 0 25px rgba(251, 146, 60, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="morphism"] .login-button:hover {
+  box-shadow: 
+    0 6px 20px rgba(251, 146, 60, 0.4),
+    0 0 35px rgba(251, 146, 60, 0.25);
+}
+
+/* Cards */
+[data-theme="morphism"] .profile-card,
+[data-theme="morphism"] .content-card {
+  backdrop-filter: blur(var(--backdrop-blur)) saturate(200%);
+  -webkit-backdrop-filter: blur(var(--backdrop-blur)) saturate(200%);
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  position: relative;
+  box-shadow: 
+    var(--shadow-card),
+    inset 0 1px 0 rgba(167, 139, 250, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="morphism"] .profile-card::before,
+[data-theme="morphism"] .content-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg, 
+    transparent,
+    rgba(167, 139, 250, 0.4) 20%,
+    rgba(236, 72, 153, 0.3) 50%,
+    rgba(139, 92, 246, 0.4) 80%,
+    transparent
+  );
+  border-radius: 18px 18px 0 0;
+}
+
+[data-theme="morphism"] .profile-card::after,
+[data-theme="morphism"] .content-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.15),
+    transparent 30%,
+    transparent 70%,
+    rgba(236, 72, 153, 0.1)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Profile Banner */
+[data-theme="morphism"] .profile-banner {
+  background:
+    radial-gradient(ellipse at 25% 20%, rgba(139, 92, 246, 0.5), transparent 40%),
+    radial-gradient(ellipse at 80% 25%, rgba(236, 72, 153, 0.4), transparent 45%),
+    radial-gradient(ellipse at 50% 80%, rgba(59, 130, 246, 0.25), transparent 50%),
+    linear-gradient(135deg, rgba(40, 25, 55, 0.8) 0%, rgba(55, 35, 70, 0.7) 50%, rgba(45, 30, 60, 0.8) 100%);
+  border-bottom: 1px solid rgba(167, 139, 250, 0.3);
+}
+
+/* Avatar */
+[data-theme="morphism"] .avatar-wrap {
+  background: linear-gradient(135deg, rgba(40, 25, 55, 0.8), rgba(55, 35, 70, 0.7));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 3px solid rgba(167, 139, 250, 0.4);
+  box-shadow: 
+    0 15px 50px rgba(0, 0, 0, 0.7),
+    0 0 40px rgba(217, 70, 239, 0.25),
+    0 0 60px rgba(139, 92, 246, 0.15),
+    inset 0 2px 0 rgba(236, 72, 153, 0.2),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="morphism"] .avatar-placeholder {
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  box-shadow: inset 0 0 30px rgba(139, 92, 246, 0.1);
+}
+
+/* Buttons */
+[data-theme="morphism"] .outline-button {
+  background: linear-gradient(135deg, rgba(55, 35, 70, 0.6), rgba(40, 25, 55, 0.5));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-button);
+  box-shadow: inset 0 1px 0 rgba(167, 139, 250, 0.1);
+}
+
+[data-theme="morphism"] .outline-button:hover {
+  background: linear-gradient(135deg, rgba(70, 50, 90, 0.7), rgba(55, 35, 70, 0.6));
+  border-color: var(--border-button-hover);
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(139, 92, 246, 0.2),
+    inset 0 1px 0 rgba(196, 181, 253, 0.2);
+}
+
+/* Link Cards */
+[data-theme="morphism"] .link-card {
+  background: linear-gradient(135deg, rgba(55, 35, 70, 0.5), rgba(45, 30, 60, 0.4));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  box-shadow: inset 0 1px 0 rgba(167, 139, 250, 0.1);
+}
+
+[data-theme="morphism"] .link-card:hover {
+  background: linear-gradient(135deg, rgba(70, 50, 90, 0.6), rgba(55, 40, 75, 0.5));
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.4),
+    0 0 25px rgba(139, 92, 246, 0.2),
+    inset 0 1px 0 rgba(167, 139, 250, 0.2);
+}
+
+[data-theme="morphism"] .link-icon {
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.25), rgba(249, 115, 22, 0.2));
+  border: 1px solid rgba(251, 146, 60, 0.4);
+  color: var(--accent-primary);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: inset 0 1px 0 rgba(254, 215, 170, 0.2);
+}
+
+[data-theme="morphism"] .link-card:hover .link-icon {
+  box-shadow: 
+    0 0 30px rgba(251, 146, 60, 0.4),
+    inset 0 1px 0 rgba(254, 215, 170, 0.3);
+}
+
+/* Verified Cards */
+[data-theme="morphism"] .verified-card {
+  background: linear-gradient(135deg, rgba(45, 30, 60, 0.55), rgba(40, 25, 55, 0.45));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  box-shadow: inset 0 1px 0 rgba(167, 139, 250, 0.1);
+}
+
+[data-theme="morphism"] .verified-card:hover {
+  background: linear-gradient(135deg, rgba(60, 40, 80, 0.65), rgba(50, 35, 65, 0.55));
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.4),
+    0 0 25px rgba(16, 185, 129, 0.25),
+    inset 0 1px 0 rgba(167, 139, 250, 0.2);
+}
+
+/* Interest Tags */
+[data-theme="morphism"] .interest-list span {
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.2), rgba(249, 115, 22, 0.15));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(251, 146, 60, 0.5);
+  color: var(--accent-interest);
+  box-shadow: inset 0 1px 0 rgba(254, 215, 170, 0.15);
+}
+
+[data-theme="morphism"] .interest-list span:hover {
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.3), rgba(249, 115, 22, 0.25));
+  box-shadow: 
+    0 6px 15px rgba(251, 146, 60, 0.3),
+    inset 0 1px 0 rgba(254, 215, 170, 0.25);
+}
+
+/* Theme Selector */
+[data-theme="morphism"] .theme-selector {
+  background: linear-gradient(135deg, rgba(55, 35, 70, 0.6), rgba(40, 25, 55, 0.5));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  box-shadow: 
+    0 4px 15px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(167, 139, 250, 0.1);
+}
+
+[data-theme="morphism"] .theme-option.active {
+  background: linear-gradient(135deg, var(--accent-primary), #f97316);
+  box-shadow: 
+    0 0 20px rgba(251, 146, 60, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 700px) {
+  [data-theme="morphism"] .theme-selector {
+    box-shadow: 
+      0 8px 30px rgba(0, 0, 0, 0.5),
+      0 0 30px rgba(139, 92, 246, 0.3);
+  }
+}

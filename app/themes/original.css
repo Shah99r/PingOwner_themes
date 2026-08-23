@@ -1,0 +1,44 @@
+/* ==================== ORIGINAL THEME ==================== */
+
+:root,
+[data-theme="original"] {
+  /* Background */
+  --bg-primary: #0e172b;
+  --bg-navbar: #182236;
+  --bg-card: #1d2a3f;
+  --bg-card-nested: #253249;
+  --bg-verified-card: #1c293e;
+  --bg-avatar: #0c1728;
+  
+  /* Borders */
+  --border-navbar-top: rgba(255, 255, 255, 0.12);
+  --border-navbar-bottom: #30405a;
+  --border-card: #344861;
+  --border-link-card: #465a74;
+  --border-avatar: #51627c;
+  --border-button: #536983;
+  --border-button-hover: #7186a3;
+  --border-interest: #9b7915;
+  
+  /* Text */
+  --text-primary: #f7f8fc;
+  --text-secondary: #d9dce7;
+  --text-tertiary: #93a8c6;
+  --text-muted: #a9b5ca;
+  --text-link-secondary: #91a6c5;
+  
+  /* Accent */
+  --accent-primary: #f8a600;
+  --accent-border: #ffb31b;
+  --accent-text: #ffad00;
+  --accent-interest: #ffbd00;
+  
+  /* Shadows */
+  --shadow-card: 0 22px 45px rgba(0, 0, 0, 0.16);
+  --shadow-avatar: 0 10px 24px rgba(0, 0, 0, 0.4);
+  
+  /* Effects */
+  --backdrop-blur: 0px;
+  --card-opacity: 1;
+  --navbar-opacity: 1;
+}
