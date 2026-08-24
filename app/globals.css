@@ -13,10 +13,10 @@ body {
 }
 
 /* ==================== THEME IMPORTS ==================== */
-@import './themes/original.css';
-@import './themes/glassy.css';
-@import './themes/morphism.css';
-@import './themes/neomorphism.css';
+@import '../themes/original/original.css';
+@import '../themes/glassy/glassy.css';
+@import '../themes/morphism/morphism.css';
+@import '../themes/neomorphism/neomorphism.css';
 
 /* ==================== BASE STYLES ==================== */
 
@@ -593,21 +593,79 @@ nav a:not(.login-button):hover {
   font-size: 20px;
 }
 
-/* ==================== THEME SELECTOR ==================== */
+/* ==================== THEME SELECTOR (DROPDOWN) ==================== */
 
 .theme-selector {
-  display: flex;
+  position: relative;
+  display: inline-block;
+}
+
+.theme-selector-button {
+  min-width: 140px;
+  height: 44px;
+  padding: 0 16px;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px;
+  justify-content: space-between;
+  gap: 12px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 10px;
-  transition: all 0.3s ease;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.theme-selector-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.theme-selector-label {
+  white-space: nowrap;
+}
+
+.theme-selector-chevron {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.theme-selector-chevron.open {
+  transform: rotate(180deg);
+}
+
+.theme-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 180px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  padding: 6px;
+  z-index: 100;
+  animation: dropdownSlideIn 0.2s ease;
+}
+
+@keyframes dropdownSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .theme-option {
-  padding: 8px 16px;
+  width: 100%;
+  padding: 10px 14px;
   border: none;
   background: transparent;
   color: var(--text-tertiary);
@@ -616,7 +674,10 @@ nav a:not(.login-button):hover {
   border-radius: 7px;
   cursor: pointer;
   transition: all 0.2s ease;
-  white-space: nowrap;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .theme-option:hover {
@@ -628,6 +689,12 @@ nav a:not(.login-button):hover {
   background: var(--accent-primary);
   color: #111827;
   font-weight: 700;
+}
+
+.theme-check-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 
 /* ==================== RESPONSIVE DESIGN ==================== */
@@ -650,13 +717,9 @@ nav a:not(.login-button):hover {
     width: min(864px, calc(100% - 28px));
   }
 
-  .theme-selector {
-    gap: 6px;
-    padding: 3px;
-  }
-
-  .theme-option {
-    padding: 6px 12px;
+  .theme-selector-button {
+    min-width: 120px;
+    height: 40px;
     font-size: 13px;
   }
 }
@@ -754,11 +817,13 @@ nav a:not(.login-button):hover {
     font-size: 16px;
   }
 
-  .theme-selector {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 100;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  .theme-selector-button {
+    min-width: 110px;
+    height: 38px;
+    font-size: 13px;
+  }
+
+  .theme-dropdown {
+    min-width: 160px;
   }
 }

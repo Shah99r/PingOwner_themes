@@ -42,9 +42,13 @@
   --navbar-opacity: 1;
 }
 
-/* Neomorphism - Soft uniform background */
+/* Neomorphism - Use custom background image */
 [data-theme="neomorphism"] body {
-  background: linear-gradient(135deg, #e4e7ec 0%, #dfe3e9 100%);
+  background-image: url('/themes/neomorphism/neomorphic.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 /* Remove pseudo-element backgrounds */
@@ -101,14 +105,15 @@
   transform: translateY(1px);
 }
 
-/* Cards - Raised from surface */
+/* Cards - Raised from surface with subtle improvements */
 [data-theme="neomorphism"] .profile-card,
 [data-theme="neomorphism"] .content-card {
   background: var(--bg-card);
   border: none;
   box-shadow: 
     12px 12px 24px rgba(163, 177, 198, 0.6),
-    -12px -12px 24px rgba(255, 255, 255, 0.8);
+    -12px -12px 24px rgba(255, 255, 255, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 /* Remove pseudo-elements from glassy/morphism */
@@ -119,23 +124,25 @@
   display: none;
 }
 
-/* Profile Banner - Soft embossed */
+/* Profile Banner - Soft embossed with subtle depth */
 [data-theme="neomorphism"] .profile-banner {
   background: linear-gradient(135deg, #e8eaef 0%, #dfe3e9 100%);
   border-bottom: none;
   box-shadow: 
     inset 4px 4px 8px rgba(163, 177, 198, 0.3),
-    inset -4px -4px 8px rgba(255, 255, 255, 0.5);
+    inset -4px -4px 8px rgba(255, 255, 255, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
-/* Avatar - Raised circular element */
+/* Avatar - Raised circular element with subtle glow */
 [data-theme="neomorphism"] .avatar-wrap {
   background: linear-gradient(145deg, #ebeef3, #dfe3e9);
   border: none;
   box-shadow: 
     10px 10px 20px rgba(163, 177, 198, 0.6),
     -10px -10px 20px rgba(255, 255, 255, 0.8),
-    inset 0 1px 2px rgba(255, 255, 255, 0.5);
+    inset 0 1px 2px rgba(255, 255, 255, 0.6),
+    0 0 30px rgba(237, 137, 54, 0.15);
 }
 
 [data-theme="neomorphism"] .avatar-placeholder {
@@ -145,20 +152,22 @@
     inset -3px -3px 6px rgba(255, 255, 255, 0.3);
 }
 
-/* Buttons - Raised with tactile states */
+/* Buttons - Raised with tactile states and subtle improvements */
 [data-theme="neomorphism"] .outline-button {
   background: linear-gradient(145deg, #ebeef3, #dfe3e9);
   border: none;
   box-shadow: 
     6px 6px 12px rgba(163, 177, 198, 0.5),
-    -6px -6px 12px rgba(255, 255, 255, 0.7);
+    -6px -6px 12px rgba(255, 255, 255, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
   color: var(--text-primary);
 }
 
 [data-theme="neomorphism"] .outline-button:hover {
   box-shadow: 
     8px 8px 16px rgba(163, 177, 198, 0.6),
-    -8px -8px 16px rgba(255, 255, 255, 0.8);
+    -8px -8px 16px rgba(255, 255, 255, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
   transform: translateY(-2px);
 }
 
@@ -169,19 +178,21 @@
   transform: translateY(0);
 }
 
-/* Link Cards - Raised tiles */
+/* Link Cards - Raised tiles with improved depth */
 [data-theme="neomorphism"] .link-card {
   background: linear-gradient(145deg, #ebeef3, #dfe3e9);
   border: none;
   box-shadow: 
     8px 8px 16px rgba(163, 177, 198, 0.5),
-    -8px -8px 16px rgba(255, 255, 255, 0.7);
+    -8px -8px 16px rgba(255, 255, 255, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 [data-theme="neomorphism"] .link-card:hover {
   box-shadow: 
     10px 10px 20px rgba(163, 177, 198, 0.6),
-    -10px -10px 20px rgba(255, 255, 255, 0.8);
+    -10px -10px 20px rgba(255, 255, 255, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
   transform: translateY(-2px);
 }
 
@@ -227,13 +238,14 @@
     inset 0 1px 2px rgba(255, 255, 255, 0.4);
 }
 
-/* Interest Tags - Raised pills */
+/* Interest Tags - Raised pills with subtle improvements */
 [data-theme="neomorphism"] .interest-list span {
   background: linear-gradient(145deg, #ebeef3, #dfe3e9);
   border: none;
   box-shadow: 
     4px 4px 8px rgba(163, 177, 198, 0.4),
-    -4px -4px 8px rgba(255, 255, 255, 0.6);
+    -4px -4px 8px rgba(255, 255, 255, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
   color: var(--accent-interest);
   font-weight: 600;
 }
@@ -241,7 +253,8 @@
 [data-theme="neomorphism"] .interest-list span:hover {
   box-shadow: 
     5px 5px 10px rgba(163, 177, 198, 0.5),
-    -5px -5px 10px rgba(255, 255, 255, 0.7);
+    -5px -5px 10px rgba(255, 255, 255, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
   transform: translateY(-2px);
 }
 
@@ -251,13 +264,32 @@
   font-weight: 700;
 }
 
-/* Theme Selector - Raised container */
-[data-theme="neomorphism"] .theme-selector {
+/* Theme Selector Dropdown - Neomorphism */
+[data-theme="neomorphism"] .theme-selector-button {
   background: linear-gradient(145deg, #ebeef3, #dfe3e9);
   border: none;
   box-shadow: 
     6px 6px 12px rgba(163, 177, 198, 0.5),
-    -6px -6px 12px rgba(255, 255, 255, 0.7);
+    -6px -6px 12px rgba(255, 255, 255, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  color: var(--text-secondary);
+}
+
+[data-theme="neomorphism"] .theme-selector-button:hover {
+  box-shadow: 
+    8px 8px 16px rgba(163, 177, 198, 0.6),
+    -8px -8px 16px rgba(255, 255, 255, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  color: var(--text-primary);
+}
+
+[data-theme="neomorphism"] .theme-dropdown {
+  background: linear-gradient(145deg, #e8eaef, #dfe3e9);
+  border: none;
+  box-shadow: 
+    10px 10px 24px rgba(163, 177, 198, 0.6),
+    -10px -10px 24px rgba(255, 255, 255, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 [data-theme="neomorphism"] .theme-option {
@@ -266,7 +298,7 @@
 
 [data-theme="neomorphism"] .theme-option:hover {
   color: var(--text-primary);
-  background: transparent;
+  background: linear-gradient(145deg, #f0f2f7, #e8eaef);
 }
 
 [data-theme="neomorphism"] .theme-option.active {
@@ -276,6 +308,14 @@
     3px 3px 6px rgba(163, 177, 198, 0.3),
     -3px -3px 6px rgba(255, 255, 255, 0.5),
     inset 0 1px 2px rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 700px) {
+  [data-theme="neomorphism"] .theme-selector-button {
+    box-shadow: 
+      8px 8px 16px rgba(163, 177, 198, 0.6),
+      -8px -8px 16px rgba(255, 255, 255, 0.8);
+  }
 }
 
 /* SVG Icons - Adjust stroke color for light background */
