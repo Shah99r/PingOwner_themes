@@ -51,7 +51,20 @@ a {
   position: sticky;
   top: 0;
   z-index: 50;
+  overflow: visible;
   transition: background 0.3s ease, border-color 0.3s ease;
+  animation: navbarFadeIn 0.5s ease-out;
+}
+
+@keyframes navbarFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .nav-inner {
@@ -70,6 +83,11 @@ a {
   font-size: 30px;
   font-weight: 700;
   letter-spacing: -1.2px;
+  transition: transform 0.3s ease;
+}
+
+.brand:hover {
+  transform: scale(1.03);
 }
 
 .logo-mark {
@@ -100,11 +118,30 @@ nav {
 }
 
 nav a:not(.login-button) {
-  transition: color 0.15s ease;
+  position: relative;
+  transition: color 0.15s ease, transform 0.2s ease;
 }
 
 nav a:not(.login-button):hover {
   color: #fff;
+  transform: translateY(-2px);
+}
+
+nav a:not(.login-button)::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 0%;
+  height: 2px;
+  background: currentColor;
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+  opacity: 0.6;
+}
+
+nav a:not(.login-button):hover::after {
+  width: 80%;
 }
 
 .login-button {
@@ -144,15 +181,40 @@ nav a:not(.login-button):hover {
   border-radius: 18px;
   box-shadow: var(--shadow-card);
   transition: all 0.3s ease;
+  animation: cardFadeInUp 0.6s ease-out backwards;
 }
 
 .profile-card {
   overflow: hidden;
+  animation-delay: 0.1s;
 }
 
 .content-card {
   margin-top: 33px;
   padding: 34px;
+}
+
+.content-card:nth-of-type(2) {
+  animation-delay: 0.2s;
+}
+
+.content-card:nth-of-type(3) {
+  animation-delay: 0.3s;
+}
+
+.content-card:nth-of-type(4) {
+  animation-delay: 0.4s;
+}
+
+@keyframes cardFadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .content-card h2 {
@@ -333,7 +395,35 @@ nav a:not(.login-button):hover {
   gap: 11px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.outline-button::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.03) 50%,
+    transparent 70%
+  );
+  animation: buttonShine 3s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes buttonShine {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
 }
 
 .outline-button:hover {
@@ -366,12 +456,12 @@ nav a:not(.login-button):hover {
   border: 1px solid var(--border-link-card);
   border-radius: 14px;
   background: var(--bg-card-nested);
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
 }
 
 .link-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-4px) translateX(2px);
   border-color: var(--border-button-hover);
 }
 
@@ -450,12 +540,12 @@ nav a:not(.login-button):hover {
   align-items: center;
   gap: 15px;
   background: var(--bg-verified-card);
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
 }
 
 .verified-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-4px) translateX(2px);
   border-color: var(--border-button-hover);
 }
 
@@ -532,12 +622,12 @@ nav a:not(.login-button):hover {
   color: var(--accent-interest);
   background: rgba(31, 36, 42, 0.6);
   font-size: 16px;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: default;
 }
 
 .interest-list span:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.02);
 }
 
 /* ==================== FOOTER ==================== */
