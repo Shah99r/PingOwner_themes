@@ -81,3 +81,19 @@
   font-weight: 700;
   box-shadow: 0 0 15px rgba(248, 166, 0, 0.3);
 }
+
+/* Mobile menu - Original theme */
+@media (max-width: 1090px) {
+  [data-theme="original"] .mobile-menu {
+    background: #182236;
+  }
+
+  [data-theme="original"] .hamburger-btn span {
+    background: #d9deea;
+  }
+
+  [data-theme="original"] .mobile-login {
+    background: var(--accent-primary);
+    border-color: var(--accent-border);
+  }
+}

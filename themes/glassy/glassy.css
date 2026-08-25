@@ -336,3 +336,21 @@
 [data-theme="glassy"] .content-card h2 {
   color: var(--text-primary);
 }
+
+/* Mobile menu - Glassy theme */
+@media (max-width: 1090px) {
+  [data-theme="glassy"] .mobile-menu {
+    background: rgba(15, 15, 45, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  [data-theme="glassy"] .hamburger-btn span {
+    background: #c7d2fe;
+  }
+
+  [data-theme="glassy"] .mobile-login {
+    background: linear-gradient(135deg, var(--accent-primary), #ea580c);
+    border-color: var(--accent-border);
+  }
+}
