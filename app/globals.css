@@ -1076,8 +1076,82 @@ nav a:not(.login-button):hover::after {
   }
 }
 
-@media (max-width: 700px) and (min-width: 420px) {
+@media (max-width: 700px) and (min-width: 440px) {
   .avatar-wrap {
     top: -180px;
+  }
+}
+
+@media (max-width: 440px) {
+  .avatar-wrap {
+    top: -180px;
+  }
+
+  /* Adjust content card padding for better spacing */
+  .content-card {
+    padding: 20px 16px;
+  }
+
+  /* Fix links section overflow */
+  .link-card {
+    min-height: 75px;
+    padding: 12px;
+    gap: 10px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .link-list {
+    width: 100%;
+  }
+
+  .link-copy {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .link-copy strong {
+    font-size: 15px;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+  .link-copy small {
+    font-size: 12px;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+  .link-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+  }
+
+  .link-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .chevron {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 412px) {
+  /* Make link cards slightly narrower for Pixel 8 and similar devices */
+  .link-card {
+    width: 95%;
+    margin: 5 auto;
   }
 }
